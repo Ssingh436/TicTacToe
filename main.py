@@ -76,23 +76,22 @@ def userInput():
     print(move)
     return move
     
+def playGame():
+    player = {1: "o",
+            2: "x"}
+    game = True
+    player_n = 1
+    board = [["-","-","-"],
+            ["-","-","-"],
+            ["-","-","-"]]
 
-player = {1: "o",
-          2: "x"}
-game = True
-player_n = 1
-board = [["-","-","-"],
-         ["-","-","-"],
-         ["-","-","-"]]
-
-
-print("Welcome to TicTacToe\n -----------------\n Basic Info:\n- When a player enters a move use the format 'row, column'\n")
-printBoard(board)
-while game:
-    move = userInput()
-    play(board, move, player_n)
+    print("Welcome to TicTacToe\n -----------------\n Basic Info:\n- When a player enters a move use the format 'row, column'\n")
     printBoard(board)
-    game = not checkBoard(board, player_n)
-    player_n = 1 if player_n == 2 else 2
-    
-    
+    while game:
+        move = userInput()
+        play(board, move, player_n)
+        printBoard(board)
+        game = not checkBoard(board, player_n)
+        player_n = 1 if player_n == 2 else 2
+        
+playGame()
