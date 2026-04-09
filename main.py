@@ -1,4 +1,7 @@
 
+player = {1: "o",
+            2: "x"}
+
 def printBoard(board):
     for i in range(len(board)):
         line = ""
@@ -44,17 +47,17 @@ def checkBoard(board, players_n):
         win = True
 
     if win == True:
-        print(f'Player {player_n} has won!')
+        print(f'Player {players_n} has won!')
     if check == 9:
         print("It's a draw!")
         return True
     return win
 
 
-def userInput():
+def userInput(board, players_n):
     valid = False
     while not valid:
-        move = input(f"Player {player_n} make your move: ")
+        move = input(f"Player {players_n} make your move: ")
         try:
             move.replace(" ", "")
             move = move.split(",")
@@ -77,8 +80,6 @@ def userInput():
     return move
     
 def playGame():
-    player = {1: "o",
-            2: "x"}
     game = True
     player_n = 1
     board = [["-","-","-"],
@@ -88,7 +89,7 @@ def playGame():
     print("Welcome to TicTacToe\n -----------------\n Basic Info:\n- When a player enters a move use the format 'row, column'\n")
     printBoard(board)
     while game:
-        move = userInput()
+        move = userInput(board, player_n)
         play(board, move, player_n)
         printBoard(board)
         game = not checkBoard(board, player_n)
